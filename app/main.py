@@ -1,3 +1,4 @@
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi import FastAPI, HTTPException, Depends
 from sqlalchemy.orm import Session
 
@@ -13,7 +14,13 @@ from app.schemas import WeatherQueryCreate
 from app.models import WeatherQuery
 
 app = FastAPI(title="Weather App")
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 # Create database tables
 models.Base.metadata.create_all(bind=engine)
 
